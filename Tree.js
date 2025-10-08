@@ -128,4 +128,19 @@ export class Tree {
     }
     this.root = _deleteRecursive(this.root, value);
   }
+
+  //==== method 5
+  // return the node with the given value
+  // when calling find(), helper function is initially skipped and return is called immediately
+  find(value) {
+    // recursively travel the tree looking for value
+    function _findRecursive(node, value) {
+      if (node === null) return null;
+      if (value === node.data) return node;
+      if (value < node.data) return _findRecursive(node.left, value);
+      // else
+      return _findRecursive(node.right, value);
+    }
+    return _findRecursive(this.root, value);
+  }
 }
