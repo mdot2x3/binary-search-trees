@@ -123,7 +123,7 @@ export class Tree {
         // recursively delete the successor node from the right subtree
         node.right = _deleteRecursive(node.right, successor.data);
       }
-      // each recursive call returns the updated subtree, ensuring parent links are updated.
+      // each recursive call returns the updated subtree, ensuring parent links are updated
       return node;
     }
     this.root = _deleteRecursive(this.root, value);
@@ -142,5 +142,83 @@ export class Tree {
       return _findRecursive(node.right, value);
     }
     return _findRecursive(this.root, value);
+  }
+
+  // method 6
+  // traverse the tree in breadth-first level order using a queue and call the callback on each node as it traverses, passing the whole node as an argument to the callback (e.g. print each node's value, collect all node values in an array, modify, etc.) (note: iterative implementation style here, not recursive style)
+  levelOrderForEach(callback) {
+    // check for callback
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required.");
+    }
+
+    if (this.root === null) return;
+
+    let queue = [this.root];
+    // while there is at least one discovered node
+    // visits each node in level order
+    while (queue.length > 0) {
+      // dequeue from front
+      let currentNode = queue.shift();
+      // call callback on node
+      callback(currentNode);
+
+      if (currentNode.left !== null) {
+        // enqueue left child
+        queue.push(currentNode.left);
+      }
+      if (currentNode.right !== null) {
+        // enqueue right child
+        queue.push(currentNode.right);
+      }
+    }
+  }
+
+  // method 7
+  // <root><left><right> traversal pattern
+  preOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required.");
+    }
+    function traverse(node) {
+      // check if node being pointed at is null
+      if (node === null) return;
+      // run the callback with the data from the current node, in essence "visiting the root"
+      callback(node);
+      // recurse down all left pathways until null,then step up one level and try right path, followed by left again, until null, repeat
+      traverse(node.left);
+      traverse(node.right);
+    }
+    traverse(this.root);
+  }
+
+  // method 8
+  // <left><root><right> traversal pattern
+  inOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required.");
+    }
+    function traverse(node) {
+      if (node === null) return;
+      traverse(node.left);
+      callback(node);
+      traverse(node.right);
+    }
+    traverse(this.root);
+  }
+
+  // method 9
+  // <left><right><root> traversal pattern
+  postOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required.");
+    }
+    function traverse(node) {
+      if (node === null) return;
+      traverse(node.left);
+      traverse(node.right);
+      callback(node);
+    }
+    traverse(this.root);
   }
 }
