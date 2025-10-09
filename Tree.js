@@ -221,4 +221,22 @@ export class Tree {
     }
     traverse(this.root);
   }
+
+  // method 10
+  // returns the height of the node containing the given value
+  height(value) {
+    // find the node with the given value
+    const start = this.find(value);
+
+    if (start === null) return null;
+
+    function traverse(node) {
+      if (node === null) return -1;
+      const leftHeight = traverse(node.left);
+      const rightHeight = traverse(node.right);
+      // find the greater of the two heights, +1 accounting for current node
+      return 1 + Math.max(leftHeight, rightHeight);
+    }
+    return traverse(start);
+  }
 }
