@@ -239,4 +239,75 @@ export class Tree {
     }
     return traverse(start);
   }
+
+  // method 11
+  // returns the depth of the node containing the given value
+  depth(value) {
+    function traverse(node, value, depthCount) {
+      if (node === null) return null;
+      if (node.data === value) return depthCount;
+      if (value < node.data) {
+        return traverse(node.left, value, depthCount + 1);
+      } else {
+        return traverse(node.right, value, depthCount + 1);
+      }
+    }
+    return traverse(this.root, value, 0);
+  }
+
+  // method 12
+  // checks if the tree is balanced
+  isBalanced() {
+    function check(node) {
+      // height is -1 so that a leaf node (with both children null) will have height 0 (1 + -1)
+      if (node === null) return { balanced: true, height: -1 };
+
+      const left = check(node.left);
+      const right = check(node.right);
+
+      // set height of the current node
+      const height = 1 + Math.max(left.height, right.height);
+
+      // a node is balanced if: both left and right subtrees are balanced, difference in heights between left and right is no more than 1
+      const balanced =
+        left.balanced &&
+        right.balanced &&
+        Math.abs(left.height - right.height) <= 1;
+
+      // return object for current node
+      return { balanced, height };
+    }
+    // returns true or false
+    return check(this.root).balanced;
+  }
+
+  //
+  // method 12 v2
+  // isBalanced() {
+  //   function height(node) {
+  //     if (node === null) return -1;
+  //     return 1 + Math.max(height(node.left), height(node.right));
+  //   }
+
+  //   function check(node) {
+  //     if (node === null) return true;
+  //     const leftHeight = height(node.left);
+  //     const rightHeight = height(node.right);
+  //     if (Math.abs(leftHeight - rightHeight) > 1) return false;
+  //     return check(node.left) && check(node.right);
+  //   }
+
+  //   return check(this.root);
+  // }
+  //
+
+  // method 13
+  // rebalance unbalanced tree
+  rebalance() {
+    // collect values in sorted order using in-order traversal
+    const values = [];
+    this.inOrderForEach((node) => values.push(node.data));
+    // rebuild the tree with the sorted, deduplicated array
+    this.root = this.buildTree(values);
+  }
 }
